@@ -108,12 +108,12 @@ module "asg" {
   # Security Groups
   security_groups = [module.instance_sg.security_group_id]
 
-  # Block Device Mapping (20GB gp3 encrypted root volume)
+  # Block Device Mapping (30GB gp3 encrypted root volume - minimum required by AMI snapshot)
   block_device_mappings = [
     {
       device_name = "/dev/xvda"
       ebs = {
-        volume_size           = 20
+        volume_size           = 30
         volume_type           = "gp3"
         delete_on_termination = true
         encrypted             = true
