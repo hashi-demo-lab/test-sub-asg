@@ -19,22 +19,8 @@ resource "aws_cloudwatch_dashboard" "main" {
 
         properties = {
           metrics = [
-            ["AWS/ApplicationELB", "HealthyHostCount", {
-              stat  = "Average"
-              label = "Healthy Targets"
-              dimensions = {
-                LoadBalancer = module.alb.arn_suffix
-                TargetGroup  = module.alb.target_groups["instances"].arn_suffix
-              }
-            }],
-            [".", "UnHealthyHostCount", {
-              stat  = "Average"
-              label = "Unhealthy Targets"
-              dimensions = {
-                LoadBalancer = module.alb.arn_suffix
-                TargetGroup  = module.alb.target_groups["instances"].arn_suffix
-              }
-            }]
+            ["AWS/ApplicationELB", "HealthyHostCount", "LoadBalancer", module.alb.arn_suffix, "TargetGroup", module.alb.target_groups["instances"].arn_suffix],
+            [".", "UnHealthyHostCount", ".", ".", ".", "."]
           ]
           period = 60
           stat   = "Average"
@@ -58,27 +44,9 @@ resource "aws_cloudwatch_dashboard" "main" {
 
         properties = {
           metrics = [
-            ["AWS/AutoScaling", "GroupDesiredCapacity", {
-              stat  = "Average"
-              label = "Desired Capacity"
-              dimensions = {
-                AutoScalingGroupName = module.asg.autoscaling_group_name
-              }
-            }],
-            [".", "GroupInServiceInstances", {
-              stat  = "Average"
-              label = "In Service"
-              dimensions = {
-                AutoScalingGroupName = module.asg.autoscaling_group_name
-              }
-            }],
-            [".", "GroupTotalInstances", {
-              stat  = "Average"
-              label = "Total Instances"
-              dimensions = {
-                AutoScalingGroupName = module.asg.autoscaling_group_name
-              }
-            }]
+            ["AWS/AutoScaling", "GroupDesiredCapacity", "AutoScalingGroupName", module.asg.autoscaling_group_name],
+            [".", "GroupInServiceInstances", ".", "."],
+            [".", "GroupTotalInstances", ".", "."]
           ]
           period = 60
           stat   = "Average"
@@ -102,13 +70,7 @@ resource "aws_cloudwatch_dashboard" "main" {
 
         properties = {
           metrics = [
-            ["AWS/EC2", "CPUUtilization", {
-              stat  = "Average"
-              label = "Average CPU"
-              dimensions = {
-                AutoScalingGroupName = module.asg.autoscaling_group_name
-              }
-            }]
+            ["AWS/EC2", "CPUUtilization", "AutoScalingGroupName", module.asg.autoscaling_group_name]
           ]
           period = 60
           stat   = "Average"
@@ -141,21 +103,8 @@ resource "aws_cloudwatch_dashboard" "main" {
 
         properties = {
           metrics = [
-            ["AWS/ApplicationELB", "RequestCount", {
-              stat  = "Sum"
-              label = "Request Count"
-              dimensions = {
-                LoadBalancer = module.alb.arn_suffix
-              }
-            }],
-            [".", "TargetResponseTime", {
-              stat  = "Average"
-              label = "Response Time (s)"
-              yAxis = "right"
-              dimensions = {
-                LoadBalancer = module.alb.arn_suffix
-              }
-            }]
+            ["AWS/ApplicationELB", "RequestCount", "LoadBalancer", module.alb.arn_suffix, { stat = "Sum" }],
+            [".", "TargetResponseTime", ".", ".", { stat = "Average", yAxis = "right" }]
           ]
           period = 60
           stat   = "Average"
@@ -182,27 +131,9 @@ resource "aws_cloudwatch_dashboard" "main" {
 
         properties = {
           metrics = [
-            ["AWS/ApplicationELB", "HTTPCode_Target_2XX_Count", {
-              stat  = "Sum"
-              label = "2xx Success"
-              dimensions = {
-                LoadBalancer = module.alb.arn_suffix
-              }
-            }],
-            [".", "HTTPCode_Target_4XX_Count", {
-              stat  = "Sum"
-              label = "4xx Client Error"
-              dimensions = {
-                LoadBalancer = module.alb.arn_suffix
-              }
-            }],
-            [".", "HTTPCode_Target_5XX_Count", {
-              stat  = "Sum"
-              label = "5xx Server Error"
-              dimensions = {
-                LoadBalancer = module.alb.arn_suffix
-              }
-            }]
+            ["AWS/ApplicationELB", "HTTPCode_Target_2XX_Count", "LoadBalancer", module.alb.arn_suffix],
+            [".", "HTTPCode_Target_4XX_Count", ".", "."],
+            [".", "HTTPCode_Target_5XX_Count", ".", "."]
           ]
           period = 60
           stat   = "Sum"
