@@ -3,7 +3,6 @@
 # Install: pre-commit install
 # Run manually: pre-commit run --all-files
 # Update hooks: pre-commit autoupdate
-verbose: true 
 repos:
   # Terraform formatting and validation
   - repo: https://github.com/antonbabenko/pre-commit-terraform
@@ -53,7 +52,7 @@ repos:
         name: Check YAML syntax
       - id: check-added-large-files
         name: Check for large files
-        args: ['--maxkb=500']
+        args: ["--maxkb=500"]
       - id: check-merge-conflict
         name: Check for merge conflicts
       - id: detect-private-key

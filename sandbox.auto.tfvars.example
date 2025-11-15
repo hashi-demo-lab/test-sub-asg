@@ -1,0 +1,32 @@
+# Example variable values for sandbox testing
+# Copy this file to sandbox.auto.tfvars and update with actual values
+
+# AWS Region (Sydney)
+region = "ap-southeast-2"
+
+# EC2 Instance Configuration
+instance_type = "t3.micro"
+
+# Auto Scaling Group Sizing
+min_size         = 2
+max_size         = 4
+desired_capacity = 2
+
+# Auto Scaling Policy Configuration
+cpu_target_value = 70.0
+
+# Health Check Configuration
+health_check_path = "/health"
+
+# Optional: User data script for instance initialization
+# user_data = <<-EOF
+#   #!/bin/bash
+#   yum update -y
+#   yum install -y nginx
+#   systemctl start nginx
+#   systemctl enable nginx
+#   echo "healthy" > /usr/share/nginx/html/health
+# EOF
+
+# Optional: IAM instance profile for AWS service access
+# iam_instance_profile = "arn:aws:iam::123456789012:instance-profile/EC2-SSM-Instance-Profile"
